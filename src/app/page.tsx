@@ -1,69 +1,330 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import AppShell from "@/components/AppShell";
+import { useLanguage } from "@/context/LanguageContext";
+import { supabase } from "@/lib/supabase";
+import {
+  Users,
+  ClipboardList,
+  FileText,
+  CalendarDays,
+  CalendarClock,
+  FlaskConical,
+  BarChart3,
+  ArrowUpRight,
+} from "lucide-react";
+
+interface RecentTask {
+  id: string;
+  title: string;
+  status: string;
+  due_date: string | null;
+}
+
+interface RecentEvent {
+  id: string;
+  title: string;
+  event_date: string | null;
+  location: string | null;
+}
+
+export default function HomePage() {
+  const { kk } = useLanguage();
+
+  const [counts, setCounts] = useState({
+    teachers: 0,
+    tasksActive: 0,
+    documents: 0,
+    events: 0,
+  });
+  const [recentTasks, setRecentTasks] = useState<RecentTask[]>([]);
+  const [recentEvents, setRecentEvents] = useState<RecentEvent[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function loadDashboard() {
+      setLoading(true);
+
+      const [
+        teachersRes,
+        tasksRes,
+        documentsRes,
+        eventsCountRes,
+        recentTasksRes,
+        recentEventsRes,
+      ] = await Promise.all([
+        supabase.from("teachers").select("id", { count: "exact", head: true }),
+        supabase.from("tasks").select("id, status"),
+        supabase.from("documents").select("id", { count: "exact", head: true }),
+        supabase.from("events").select("id", { count: "exact", head: true }),
+        supabase
+          .from("tasks")
+          .select("id, title, status, due_date")
+          .order("created_at", { ascending: false })
+          .limit(4),
+        supabase
+          .from("events")
+          .select("id, title, event_date, location")
+          .order("created_at", { ascending: false })
+          .limit(4),
+      ]);
+
+      const activeTasksCount = (tasksRes.data ?? []).filter(
+        (t) => t.status !== "done"
+      ).length;
+
+      setCounts({
+        teachers: teachersRes.count ?? 0,
+        tasksActive: activeTasksCount,
+        documents: documentsRes.count ?? 0,
+        events: eventsCountRes.count ?? 0,
+      });
+
+      setRecentTasks(recentTasksRes.data ?? []);
+      setRecentEvents(recentEventsRes.data ?? []);
+      setLoading(false);
+    }
+
+    loadDashboard();
+  }, []);
+
+  const summaryCards = [
+    {
+      href: "/teachers",
+      label: kk ? "Оқытушылар" : "Преподаватели",
+      value: counts.teachers,
+      icon: Users,
+    },
+    {
+      href: "/tasks",
+      label: kk ? "Орындалудағы тапсырмалар" : "Задач в работе",
+      value: counts.tasksActive,
+      icon: ClipboardList,
+    },
+    {
+      href: "/documents",
+      label: kk ? "Құжаттар" : "Документы",
+      value: counts.documents,
+      icon: FileText,
+    },
+    {
+      href: "/events",
+      label: kk ? "Іс-шаралар" : "Мероприятия",
+      value: counts.events,
+      icon: CalendarDays,
+    },
+  ];
+
+  const quickModules = [
+    {
+      href: "/teachers",
+      title: kk ? "Оқытушылар базасы" : "База преподавателей",
+      desc: kk ? "ПОҚ тізімі мен байланыстары" : "Список и контакты ППС",
+      icon: Users,
+    },
+    {
+      href: "/documents",
+      title: kk ? "Құжаттар" : "Документы",
+      desc: kk ? "Хаттамалар, бұйрықтар мен есептер" : "Протоколы, приказы и отчеты",
+      icon: FileText,
+    },
+    {
+      href: "/duty",
+      title: kk ? "Кезекшілік кестесі" : "График дежурств",
+      desc: kk ? "Кезекшілік күндері мен ауысымдар" : "Даты и смены дежурств",
+      icon: CalendarClock,
+    },
+    {
+      href: "/tasks",
+      title: kk ? "Тапсырмалар" : "Задачи",
+      desc: kk ? "Тапсырмаларды бөлу және бақылау" : "Постановка и контроль задач",
+      icon: ClipboardList,
+    },
+    {
+      href: "/science",
+      title: kk ? "Ғылыми жұмыстар" : "Научные работы",
+      desc: kk ? "Мақалалар, гранттар мен баяндамалар" : "Статьи, гранты и доклады",
+      icon: FlaskConical,
+    },
+    {
+      href: "/events",
+      title: kk ? "Іс-шаралар" : "Мероприятия",
+      desc: kk ? "Семинарлар мен конференциялар" : "Семинары и конференции",
+      icon: CalendarDays,
+    },
+    {
+      href: "/statistics",
+      title: kk ? "Статистика" : "Статистика",
+      desc: kk ? "Жиынтық есеп және орындалу пайызы" : "Сводка и прогресс задач",
+      icon: BarChart3,
+    },
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <AppShell
+      title={kk ? "Басты бет" : "Главная"}
+      subtitle={
+        kk
+          ? "Кафедра жұмысын үйлестіру және басқару орталығы"
+          : "Центр управления и координации работы кафедры"
+      }
+    >
+      <div className="space-y-6">
+        {/* Негізгі көрсеткіштер */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {summaryCards.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="flex items-center justify-between rounded-3xl border border-[#EEEAF3] bg-white p-5 shadow-sm transition hover:border-[#593585]/40"
+              >
+                <div>
+                  <div className="text-xs font-medium text-gray-500">
+                    {item.label}
+                  </div>
+                  <div className="mt-1 text-2xl font-bold text-[#252033]">
+                    {loading ? "..." : item.value}
+                  </div>
+                </div>
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F0EAF8] text-[#593585]">
+                  <Icon size={20} />
+                </div>
+              </Link>
+            );
+          })}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Соңғы тапсырмалар мен іс-шаралар */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div className="rounded-3xl border border-[#EEEAF3] bg-white p-6 shadow-sm">
+            <div className="mb-4 flex items-center justify-between">
+              <h3 className="text-base font-bold text-[#252033]">
+                {kk ? "Соңғы тапсырмалар" : "Последние задачи"}
+              </h3>
+              <Link
+                href="/tasks"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#593585] hover:underline"
+              >
+                {kk ? "Барлығы" : "Все"}
+                <ArrowUpRight size={14} />
+              </Link>
+            </div>
+
+            {loading ? (
+              <p className="py-4 text-sm text-gray-500">
+                {kk ? "Жүктелуде..." : "Загрузка..."}
+              </p>
+            ) : recentTasks.length === 0 ? (
+              <p className="py-4 text-sm text-gray-500">
+                {kk ? "Әзірге тапсырмалар жоқ." : "Задач пока нет."}
+              </p>
+            ) : (
+              <div className="space-y-2.5">
+                {recentTasks.map((task) => (
+                  <div
+                    key={task.id}
+                    className="flex items-center justify-between rounded-2xl border border-[#EFEBF5] bg-[#FAF9FC] px-4 py-3 text-sm"
+                  >
+                    <span className="font-medium text-[#252033]">
+                      {task.title}
+                    </span>
+                    <span
+                      className={`rounded-lg px-2.5 py-0.5 text-xs font-medium ${
+                        task.status === "done"
+                          ? "bg-emerald-100 text-emerald-700"
+                          : "bg-amber-100 text-amber-800"
+                      }`}
+                    >
+                      {task.status === "done"
+                        ? kk
+                          ? "Орындалды"
+                          : "Выполнено"
+                        : kk
+                        ? "Орындалуда"
+                        : "В работе"}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="rounded-3xl border border-[#EEEAF3] bg-white p-6 shadow-sm">
+            <div className="mb-4 flex items-center justify-between">
+              <h3 className="text-base font-bold text-[#252033]">
+                {kk ? "Соңғы іс-шаралар" : "Последние мероприятия"}
+              </h3>
+              <Link
+                href="/events"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#593585] hover:underline"
+              >
+                {kk ? "Барлығы" : "Все"}
+                <ArrowUpRight size={14} />
+              </Link>
+            </div>
+
+            {loading ? (
+              <p className="py-4 text-sm text-gray-500">
+                {kk ? "Жүктелуде..." : "Загрузка..."}
+              </p>
+            ) : recentEvents.length === 0 ? (
+              <p className="py-4 text-sm text-gray-500">
+                {kk ? "Әзірге іс-шаралар жоқ." : "Мероприятий пока нет."}
+              </p>
+            ) : (
+              <div className="space-y-2.5">
+                {recentEvents.map((ev) => (
+                  <div
+                    key={ev.id}
+                    className="flex items-center justify-between rounded-2xl border border-[#EFEBF5] bg-[#FAF9FC] px-4 py-3 text-sm"
+                  >
+                    <span className="font-medium text-[#252033]">
+                      {ev.title}
+                    </span>
+                    <span className="text-xs text-gray-500">
+                      {ev.event_date || ev.location || ""}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
-      </main>
-    </div>
+
+        {/* Бөлімдерге жылдам өту */}
+        <div className="rounded-3xl border border-[#EEEAF3] bg-white p-6 shadow-sm">
+          <h3 className="mb-4 text-base font-bold text-[#252033]">
+            {kk ? "Жүйе бөлімдері" : "Разделы системы"}
+          </h3>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {quickModules.map((mod) => {
+              const Icon = mod.icon;
+              return (
+                <Link
+                  key={mod.href}
+                  href={mod.href}
+                  className="group flex items-start gap-3 rounded-2xl border border-[#EFEBF5] bg-[#FAF9FC] p-4 transition hover:border-[#593585]/40 hover:bg-[#F6F3FA]"
+                >
+                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F0EAF8] text-[#593585]">
+                    <Icon size={18} />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-1 text-sm font-bold text-[#252033] group-hover:text-[#593585]">
+                      <span>{mod.title}</span>
+                      <ArrowUpRight size={14} className="opacity-70" />
+                    </div>
+                    <p className="mt-0.5 text-xs text-gray-500">{mod.desc}</p>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </AppShell>
   );
 }
