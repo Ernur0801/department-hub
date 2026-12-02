@@ -260,32 +260,32 @@ export default function Header({
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 flex h-[82px] items-center justify-between border-b border-[#EDEAF2] bg-white/95 px-5 backdrop-blur-md sm:px-8">
-      <div className="flex items-center gap-3">
+    <header className="sticky top-0 z-30 flex h-16 max-w-full items-center justify-between gap-2 border-b border-[#EDEAF2] bg-white/95 px-3.5 backdrop-blur-md sm:h-[82px] sm:gap-4 sm:px-8">
+      <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
         <button
           onClick={onOpenMobileMenu}
-          className="text-[#4B267D] lg:hidden"
+          className="shrink-0 rounded-lg p-1.5 text-[#4B267D] transition hover:bg-[#F5F2FA] lg:hidden"
           aria-label="Open menu"
         >
-          <Menu size={24} />
+          <Menu size={21} />
         </button>
-        <div>
-          <p className="text-xs text-gray-400">
+        <div className="min-w-0 flex-1">
+          <p className="line-clamp-1 text-[10px] leading-tight text-gray-400 sm:text-xs">
             {subtitle ?? (kk ? "Басқару панелі" : "Панель управления")}
           </p>
-          <h2 className="text-lg font-bold">
+          <h2 className="line-clamp-1 text-sm font-bold leading-tight text-[#252033] sm:text-lg">
             {title ?? (kk ? "Кафедра жүйесі" : "Система кафедры")}
           </h2>
         </div>
       </div>
 
-      <div className="flex items-center gap-3 sm:gap-5">
+      <div className="flex shrink-0 items-center gap-1.5 sm:gap-4">
         <button
           onClick={toggleLang}
-          className="flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-xs font-semibold text-gray-600 transition hover:bg-gray-50"
+          className="flex items-center gap-1 rounded-lg border border-gray-200 px-2 py-1.5 text-[11px] font-semibold text-gray-600 transition hover:bg-gray-50 sm:gap-2 sm:px-3 sm:py-2 sm:text-xs"
         >
-          <Languages size={16} />
-          {kk ? "ҚАЗ" : "РУС"}
+          <Languages size={14} className="sm:h-4 sm:w-4" />
+          <span>{kk ? "ҚАЗ" : "РУС"}</span>
         </button>
 
         <div className="relative">
@@ -295,17 +295,17 @@ export default function Header({
               setShowNotifications((prev) => !prev);
               setUnreadDot(false);
             }}
-            className="relative rounded-xl p-2 text-gray-500 transition hover:bg-gray-100"
+            className="relative rounded-xl p-1.5 text-gray-500 transition hover:bg-gray-100 sm:p-2"
             aria-label="Notifications"
           >
-            <Bell size={21} />
+            <Bell size={19} className="sm:h-[21px] sm:w-[21px]" />
             {unreadDot && (
               <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-red-500" />
             )}
           </button>
 
           {showNotifications && (
-            <div className="fixed right-4 top-[88px] z-50 w-[340px] max-w-[92vw] rounded-3xl border border-[#E3DEEC] bg-white p-4 shadow-xl sm:absolute sm:right-0 sm:top-12">
+            <div className="fixed right-3 top-20 z-50 w-[340px] max-w-[92vw] rounded-3xl border border-[#E3DEEC] bg-white p-4 shadow-xl sm:absolute sm:right-0 sm:top-12">
               <div className="mb-3 flex items-center justify-between border-b border-[#F1ECF8] pb-2.5">
                 <span className="text-xs font-bold text-[#252033]">
                   {kk ? "Еске салулар мен кезекшілік" : "Напоминания и дежурство"}
@@ -392,12 +392,12 @@ export default function Header({
             type="button"
             onClick={() => router.push("/profile")}
             title={kk ? activeAdmin.fullNameKk : activeAdmin.fullNameRu}
-            className="flex h-10 items-center gap-2 rounded-full border border-[#E3DEEC] bg-[#FAF8FD] pl-1 pr-3 text-[#57327F] transition hover:bg-[#EDE5F8]"
+            className="flex h-8 items-center gap-1.5 rounded-full border border-[#E3DEEC] bg-[#FAF8FD] pl-1 pr-2 text-[#57327F] transition hover:bg-[#EDE5F8] sm:h-10 sm:gap-2 sm:pr-3"
           >
             <SmartAdminPhoto
               admin={activeAdmin}
-              className="h-8 w-8 rounded-full object-cover"
-              fallbackClassName="flex h-8 w-8 items-center justify-center rounded-full bg-[#57327F] text-xs font-bold text-white"
+              className="h-6 w-6 rounded-full object-cover sm:h-8 sm:w-8"
+              fallbackClassName="flex h-6 w-6 items-center justify-center rounded-full bg-[#57327F] text-[10px] font-bold text-white sm:h-8 sm:w-8 sm:text-xs"
             />
             <span className="hidden text-xs font-bold sm:inline">
               {activeAdmin.login}
@@ -408,7 +408,7 @@ export default function Header({
             type="button"
             onClick={() => router.push("/profile")}
             title={kk ? "Профиль бетіне өту" : "Перейти на страницу профиля"}
-            className="flex h-10 items-center justify-center rounded-full bg-[#EDE5F8] px-3.5 text-xs font-bold text-[#57327F] transition hover:bg-[#E1D4F4]"
+            className="flex h-8 items-center justify-center rounded-full bg-[#EDE5F8] px-2.5 text-[11px] font-bold text-[#57327F] transition hover:bg-[#E1D4F4] sm:h-10 sm:px-3.5 sm:text-xs"
           >
             {kk ? "Профиль" : "Профиль"}
           </button>
