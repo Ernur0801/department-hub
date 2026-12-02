@@ -1199,13 +1199,13 @@ export default function DutySchedulePage() {
                   <tr className="bg-[#F4F0FA] text-[#252033]">
                     <th
                       rowSpan={2}
-                      className="sticky left-0 z-20 w-7 border-r border-b border-[#D8D1E6] bg-[#F4F0FA] px-1.5 py-2 text-center font-bold sm:w-10 sm:px-2 sm:py-2.5"
+                      className="w-8 border-r border-b border-[#D8D1E6] bg-[#F4F0FA] px-1.5 py-2 text-center font-bold sm:w-10 sm:px-2 sm:py-2.5"
                     >
                       №
                     </th>
                     <th
                       rowSpan={2}
-                      className="sticky left-7 z-20 min-w-[132px] border-r border-b border-[#D8D1E6] bg-[#F4F0FA] px-2 py-2 font-bold sm:left-10 sm:min-w-[260px] sm:px-3 sm:py-2.5"
+                      className="min-w-[140px] border-r border-b border-[#D8D1E6] bg-[#F4F0FA] px-2 py-2 font-bold sm:min-w-[260px] sm:px-3 sm:py-2.5"
                     >
                       {kk ? "Оқытушының Т.А.Ә." : "Ф.И.О. преподавателя"}
                     </th>
@@ -1230,7 +1230,7 @@ export default function DutySchedulePage() {
                       SHIFTS.map((shift) => (
                         <th
                           key={`${day.key}_${shift.code}`}
-                          className="min-w-[62px] border-r border-b border-[#D8D1E6] px-1 py-1.5 text-center font-medium sm:min-w-[94px] sm:px-2 sm:py-2"
+                          className="min-w-[64px] border-r border-b border-[#D8D1E6] px-1 py-1.5 text-center font-medium sm:min-w-[94px] sm:px-2 sm:py-2"
                         >
                           {kk ? shift.kk : shift.ru}
                         </th>
@@ -1244,10 +1244,10 @@ export default function DutySchedulePage() {
                       key={row.teacher_no}
                       className="transition hover:bg-[#FAF8FD]"
                     >
-                      <td className="sticky left-0 z-10 w-7 border-r border-b border-[#E5E0EE] bg-white px-1.5 py-2 text-center font-semibold text-gray-600 sm:w-10 sm:px-2 sm:py-2.5">
+                      <td className="w-8 border-r border-b border-[#E5E0EE] bg-white px-1.5 py-2 text-center font-semibold text-gray-600 sm:w-10 sm:px-2 sm:py-2.5">
                         {row.teacher_no}
                       </td>
-                      <td className="sticky left-7 z-10 min-w-[132px] border-r border-b border-[#E5E0EE] bg-white px-2 py-2 font-medium leading-snug text-[#252033] sm:left-10 sm:min-w-[260px] sm:px-3 sm:py-2.5">
+                      <td className="min-w-[140px] border-r border-b border-[#E5E0EE] bg-white px-2 py-2 font-medium leading-snug text-[#252033] sm:min-w-[260px] sm:px-3 sm:py-2.5">
                         <div className="flex items-start justify-between gap-1.5 sm:gap-2">
                           <span className="break-words">{row.teacher_name}</span>
                           {row.selected_slots.length > 0 && (
