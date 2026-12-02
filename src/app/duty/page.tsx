@@ -154,7 +154,7 @@ function formatSlotLabel(slotKey: string, kk: boolean): string {
 }
 
 export default function DutySchedulePage() {
-  const [kk, setKk] = useState(false);
+  const [kk, setKk] = useState(true);
   const [showMoocPanel, setShowMoocPanel] = useState(false);
 
   const [teacherRows, setTeacherRows] = useState<TeacherDutyRow[]>(
@@ -818,16 +818,16 @@ export default function DutySchedulePage() {
           : "2026–2027 учебный год • График преподавателей и докторантов"
       }
     >
-      <div className="space-y-6">
-        <section className="rounded-3xl border-2 border-[#593585]/20 bg-gradient-to-br from-[#F7F3FC] via-white to-[#FAF8FD] p-5 shadow-sm">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#593585] text-white shadow-xs">
+      <div className="w-full max-w-full space-y-4 overflow-x-hidden sm:space-y-6">
+        <section className="rounded-3xl border-2 border-[#593585]/20 bg-gradient-to-br from-[#F7F3FC] via-white to-[#FAF8FD] p-4 shadow-sm sm:p-5">
+          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex min-w-0 items-start gap-2.5 sm:items-center">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#593585] text-white shadow-xs">
                 <CalendarCheck size={19} />
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-sm font-bold text-[#252033] sm:text-base">
+                  <h2 className="text-sm font-bold leading-snug text-[#252033] sm:text-base">
                     {kk
                       ? `Бүгінгі кезекшілер (${todaySummary.dayLabelKk})`
                       : `Дежурные сегодня (${todaySummary.dayLabelRu})`}
@@ -841,7 +841,7 @@ export default function DutySchedulePage() {
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-gray-500">
+                <p className="mt-0.5 text-xs leading-relaxed text-gray-500">
                   {kk
                     ? "Бүгінгі ауысым бойынша кезекші оқытушылар мен докторанттар бірден көрінеді"
                     : "Список дежурных преподавателей и докторантов на текущий день"}
@@ -849,27 +849,27 @@ export default function DutySchedulePage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 print:hidden">
+            <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center print:hidden">
               <button
                 type="button"
                 onClick={() => setShowMoocPanel((prev) => !prev)}
-                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-semibold transition sm:py-2 ${
                   showMoocPanel
                     ? "border-[#593585] bg-[#593585] text-white"
                     : "border-[#E3DEEC] bg-white text-[#593585] hover:bg-[#F0EAF8]"
                 }`}
               >
                 <GraduationCap size={14} />
-                МООК ({moocTeachers.length})
+                <span>МООК ({moocTeachers.length})</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#E3DEEC] bg-white px-3 py-2 text-xs font-semibold text-gray-700 transition hover:bg-gray-50"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E3DEEC] bg-white px-3 py-2.5 text-xs font-semibold text-gray-700 transition hover:bg-gray-50 sm:py-2"
               >
                 <Printer size={14} />
-                {kk ? "Басып шығару / PDF" : "Печать / PDF"}
+                <span>{kk ? "Басып шығару / PDF" : "Печать / PDF"}</span>
               </button>
             </div>
           </div>
@@ -881,7 +881,7 @@ export default function DutySchedulePage() {
                 : "Сегодня воскресенье — дежурств нет (выходной день)."}
             </div>
           ) : (
-            <div className="grid gap-3.5 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
               <div
                 className={`rounded-2xl border p-3.5 transition ${
                   todaySummary.activeShift === 1
@@ -889,7 +889,7 @@ export default function DutySchedulePage() {
                     : "border-[#ECE7F4] bg-white"
                 }`}
               >
-                <div className="mb-2 flex items-center justify-between">
+                <div className="mb-2 flex items-center justify-between gap-2">
                   <span className="text-xs font-bold text-[#252033]">
                     {kk ? "1-ауысым (08:00–13:00)" : "1-я смена (08:00–13:00)"}
                   </span>
@@ -898,11 +898,11 @@ export default function DutySchedulePage() {
                   </span>
                 </div>
                 {todaySummary.shift1.length > 0 ? (
-                  <ul className="space-y-1 text-xs text-gray-700">
+                  <ul className="space-y-1.5 text-xs leading-relaxed text-gray-700">
                     {todaySummary.shift1.map((name, idx) => (
                       <li key={idx} className="flex items-start gap-1.5">
                         <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#593585]" />
-                        <span>{name}</span>
+                        <span className="break-words">{name}</span>
                       </li>
                     ))}
                   </ul>
@@ -918,7 +918,7 @@ export default function DutySchedulePage() {
                     : "border-[#ECE7F4] bg-white"
                 }`}
               >
-                <div className="mb-2 flex items-center justify-between">
+                <div className="mb-2 flex items-center justify-between gap-2">
                   <span className="text-xs font-bold text-[#252033]">
                     {kk ? "2-ауысым (13:00–18:00)" : "2-я смена (13:00–18:00)"}
                   </span>
@@ -927,11 +927,11 @@ export default function DutySchedulePage() {
                   </span>
                 </div>
                 {todaySummary.shift2.length > 0 ? (
-                  <ul className="space-y-1 text-xs text-gray-700">
+                  <ul className="space-y-1.5 text-xs leading-relaxed text-gray-700">
                     {todaySummary.shift2.map((name, idx) => (
                       <li key={idx} className="flex items-start gap-1.5">
                         <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#593585]" />
-                        <span>{name}</span>
+                        <span className="break-words">{name}</span>
                       </li>
                     ))}
                   </ul>
@@ -941,7 +941,7 @@ export default function DutySchedulePage() {
               </div>
 
               <div className="rounded-2xl border border-[#ECE7F4] bg-white p-3.5">
-                <div className="mb-2 flex items-center justify-between">
+                <div className="mb-2 flex items-center justify-between gap-2">
                   <span className="text-xs font-bold text-[#252033]">
                     {kk ? "Докторанттар (бүгін)" : "Докторанты (сегодня)"}
                   </span>
@@ -950,12 +950,12 @@ export default function DutySchedulePage() {
                   </span>
                 </div>
                 {todaySummary.doctoral ? (
-                  <div className="space-y-1.5 text-[11px] text-gray-700">
+                  <div className="space-y-1.5 text-xs leading-relaxed text-gray-700">
                     <div>
                       <span className="font-semibold text-[#252033]">
                         8:00–12:00:{" "}
                       </span>
-                      <span className="whitespace-pre-line">
+                      <span className="whitespace-pre-line break-words">
                         {todaySummary.doctoral.slot_8_12 || "—"}
                       </span>
                     </div>
@@ -963,7 +963,7 @@ export default function DutySchedulePage() {
                       <span className="font-semibold text-[#252033]">
                         12:00–15:00:{" "}
                       </span>
-                      <span className="whitespace-pre-line">
+                      <span className="whitespace-pre-line break-words">
                         {todaySummary.doctoral.slot_12_15 || "—"}
                       </span>
                     </div>
@@ -971,7 +971,7 @@ export default function DutySchedulePage() {
                       <span className="font-semibold text-[#252033]">
                         15:00–18:00:{" "}
                       </span>
-                      <span className="whitespace-pre-line">
+                      <span className="whitespace-pre-line break-words">
                         {todaySummary.doctoral.slot_15_18 || "—"}
                       </span>
                     </div>
@@ -985,7 +985,7 @@ export default function DutySchedulePage() {
         </section>
 
         {showMoocPanel && (
-          <div className="rounded-3xl border border-[#D8D1E6] bg-white p-5 shadow-sm">
+          <div className="rounded-3xl border border-[#D8D1E6] bg-white p-4 shadow-sm sm:p-5">
             <div className="mb-3 flex items-center justify-between gap-2">
               <div>
                 <h3 className="text-sm font-bold text-[#252033] sm:text-base">
@@ -1002,22 +1002,22 @@ export default function DutySchedulePage() {
               <button
                 type="button"
                 onClick={() => setShowMoocPanel(false)}
-                className="rounded-xl border border-[#E3DEEC] p-1.5 text-gray-500 hover:bg-gray-50"
+                className="rounded-xl border border-[#E3DEEC] p-2 text-gray-500 hover:bg-gray-50"
               >
                 <X size={16} />
               </button>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {moocTeachers.map((m) => (
                 <div
                   key={m.teacher_no}
-                  className="rounded-2xl border border-[#ECE7F4] bg-[#FAF9FC] p-3.5 text-xs"
+                  className="rounded-2xl border border-[#ECE7F4] bg-[#FAF9FC] p-3.5 text-xs leading-relaxed"
                 >
-                  <div className="font-bold text-[#252033]">
+                  <div className="break-words font-bold text-[#252033]">
                     #{m.teacher_no} — {m.teacher_name}
                   </div>
-                  <div className="mt-1.5 text-gray-600">
+                  <div className="mt-1.5 break-words text-gray-600">
                     <span className="font-semibold text-[#593585]">
                       {kk ? "Ауысымдар:" : "Смены:"}
                     </span>{" "}
@@ -1035,9 +1035,9 @@ export default function DutySchedulePage() {
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-[#EEEAF3] bg-white p-4 shadow-sm print:hidden">
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative">
+        <div className="flex flex-col gap-3 rounded-3xl border border-[#EEEAF3] bg-white p-3.5 shadow-sm sm:p-4 lg:flex-row lg:items-center lg:justify-between print:hidden">
+          <div className="flex w-full flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center lg:w-auto">
+            <div className="relative w-full sm:w-56">
               <Search
                 size={15}
                 className="absolute top-1/2 left-3 -translate-y-1/2 text-gray-400"
@@ -1049,13 +1049,13 @@ export default function DutySchedulePage() {
                 placeholder={
                   kk ? "Оқытушыны іздеу..." : "Поиск преподавателя..."
                 }
-                className="w-56 rounded-xl border border-[#E3DEEC] py-2 pr-3 pl-9 text-xs outline-none focus:border-[#593585]"
+                className="w-full rounded-xl border border-[#E3DEEC] py-2.5 pr-3 pl-9 text-xs outline-none focus:border-[#593585] sm:py-2"
               />
             </div>
 
             <form
               onSubmit={handleAddTeacher}
-              className="flex flex-wrap items-center gap-1.5"
+              className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center"
             >
               <input
                 type="text"
@@ -1064,12 +1064,12 @@ export default function DutySchedulePage() {
                 placeholder={
                   kk ? "Жаңа оқытушы Т.А.Ә." : "Новый преподаватель"
                 }
-                className="w-48 rounded-xl border border-[#E3DEEC] px-3 py-2 text-xs outline-none focus:border-[#593585]"
+                className="w-full rounded-xl border border-[#E3DEEC] px-3 py-2.5 text-xs outline-none focus:border-[#593585] sm:w-48 sm:py-2"
               />
               <select
                 value={newTeacherSlot}
                 onChange={(e) => setNewTeacherSlot(e.target.value)}
-                className="rounded-xl border border-[#E3DEEC] bg-white px-2.5 py-2 text-xs outline-none focus:border-[#593585]"
+                className="w-full rounded-xl border border-[#E3DEEC] bg-white px-2.5 py-2.5 text-xs outline-none focus:border-[#593585] sm:w-auto sm:py-2"
               >
                 <option value="">
                   {kk ? "Ауысым (міндетті емес)" : "Смена (необяз.)"}
@@ -1087,99 +1087,101 @@ export default function DutySchedulePage() {
               </select>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1 rounded-xl border border-[#E3DEEC] bg-[#FAF9FC] px-3 py-2 text-xs font-semibold text-[#252033] hover:bg-[#F0EAF8]"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#E3DEEC] bg-[#FAF9FC] px-3.5 py-2.5 text-xs font-semibold text-[#252033] hover:bg-[#F0EAF8] sm:w-auto sm:py-2"
               >
                 <UserPlus size={14} className="text-[#593585]" />
-                {kk ? "Қосу" : "Добавить"}
+                <span>{kk ? "Қосу" : "Добавить"}</span>
               </button>
             </form>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
             <button
               type="button"
               onClick={() => setKk((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E3DEEC] bg-white px-3 py-2 text-xs font-semibold text-[#593585] hover:bg-[#F6F4FA]"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E3DEEC] bg-white px-3 py-2.5 text-xs font-semibold text-[#593585] hover:bg-[#F6F4FA] sm:py-2"
             >
               <Languages size={14} />
-              {kk ? "ҚАЗ → РУС" : "РУС → ҚАЗ"}
+              <span>{kk ? "ҚАЗ → РУС" : "РУС → ҚАЗ"}</span>
             </button>
 
             <button
               type="button"
               onClick={handleResetTeacherMarks}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E3DEEC] bg-white px-3 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E3DEEC] bg-white px-3 py-2.5 text-xs font-semibold text-gray-700 hover:bg-gray-50 sm:py-2"
             >
               <RotateCcw size={14} />
-              {kk ? "«+» тазарту" : "Очистить «+»"}
+              <span>{kk ? "«+» тазарту" : "Очистить «+»"}</span>
             </button>
 
             <button
               type="button"
               disabled={exporting}
               onClick={handleExportExcel}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-60 sm:py-2"
             >
               <FileSpreadsheet size={14} />
-              Excel
+              <span>Excel</span>
             </button>
 
             <button
               type="button"
               disabled={exporting}
               onClick={handleExportWord}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-3 py-2.5 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-60 sm:py-2"
             >
               <FileText size={14} />
-              Word
+              <span>Word</span>
             </button>
 
             <button
               type="button"
               onClick={handleExportCsv}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#F0EAF8] px-3 py-2 text-xs font-semibold text-[#593585] hover:bg-[#E4D9F4]"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#F0EAF8] px-3 py-2.5 text-xs font-semibold text-[#593585] hover:bg-[#E4D9F4] sm:py-2"
             >
               <Download size={14} />
-              CSV
+              <span>CSV</span>
             </button>
 
             <button
               type="button"
               onClick={handleSaveAll}
               disabled={saving}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#593585] px-4 py-2 text-xs font-semibold text-white hover:bg-[#47296B] disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#593585] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#47296B] disabled:opacity-60 sm:py-2"
             >
               <Save size={14} />
-              {saving
-                ? kk
-                  ? "Сақталуда..."
-                  : "Сохранение..."
-                : kk
-                ? "Сақтау"
-                : "Сохранить"}
+              <span>
+                {saving
+                  ? kk
+                    ? "Сақталуда..."
+                    : "Сохранение..."
+                  : kk
+                  ? "Сақтау"
+                  : "Сохранить"}
+              </span>
             </button>
           </div>
         </div>
 
         {statusMsg && (
-          <div className="rounded-2xl border border-[#E3DEEC] bg-[#F8F6FC] px-4 py-2.5 text-xs font-medium text-[#252033]">
+          <div className="rounded-2xl border border-[#E3DEEC] bg-[#F8F6FC] px-4 py-3 text-xs font-medium leading-relaxed text-[#252033]">
             {statusMsg}
           </div>
         )}
 
-        <div className="rounded-3xl border border-[#EEEAF3] bg-white p-5 shadow-sm">
+        <div className="rounded-3xl border border-[#EEEAF3] bg-white p-4 shadow-sm sm:p-5">
           <div className="mb-4 text-center">
-            <p className="text-[11px] font-semibold tracking-wider text-gray-500 uppercase">
+            <p className="text-[11px] font-semibold leading-relaxed tracking-wider text-gray-500 uppercase">
               {kk
                 ? "ӘЛ-ФАРАБИ АТЫНДАҒЫ ҚАЗАҚ ҰЛТТЫҚ УНИВЕРСИТЕТІ • ФИЛОЛОГИЯ ФАКУЛЬТЕТІ"
                 : "КАЗАХСКИЙ НАЦИОНАЛЬНЫЙ УНИВЕРСИТЕТ им. АЛЬ-ФАРАБИ • ФИЛОЛОГИЧЕСКИЙ ФАКУЛЬТЕТ"}
             </p>
-            <p className="text-xs font-medium text-gray-600">
+            <p className="mt-1 text-xs font-medium text-gray-600">
               {kk
                 ? "Орыс филологиясы және әлемдік әдебиет кафедрасы"
                 : "Кафедра русской филологии и мировой литературы"}
             </p>
-            <h2 className="mt-1 text-sm font-bold text-[#252033] sm:text-base">
+            <h2 className="mt-1.5 text-sm font-bold leading-snug text-[#252033] sm:text-base">
               {kk
                 ? "2026–2027 оқу жылына арналған кафедра оқытушыларының кезекшілік кестесі"
                 : "График дежурства преподавателей кафедры на 2026–2027 учебный год"}
@@ -1191,19 +1193,19 @@ export default function DutySchedulePage() {
               {kk ? "Кесте жүктелуде..." : "Загрузка графика..."}
             </p>
           ) : (
-            <div className="overflow-x-auto rounded-2xl border border-[#D8D1E6]">
+            <div className="w-full max-w-full overflow-x-auto rounded-2xl border border-[#D8D1E6]">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
                   <tr className="bg-[#F4F0FA] text-[#252033]">
                     <th
                       rowSpan={2}
-                      className="sticky left-0 z-20 border-r border-b border-[#D8D1E6] bg-[#F4F0FA] px-2.5 py-2 text-center font-bold"
+                      className="sticky left-0 z-20 w-10 border-r border-b border-[#D8D1E6] bg-[#F4F0FA] px-2 py-2.5 text-center font-bold"
                     >
                       №
                     </th>
                     <th
                       rowSpan={2}
-                      className="sticky left-9 z-20 min-w-[250px] border-r border-b border-[#D8D1E6] bg-[#F4F0FA] px-3 py-2 font-bold"
+                      className="sticky left-10 z-20 min-w-[180px] border-r border-b border-[#D8D1E6] bg-[#F4F0FA] px-2.5 py-2.5 font-bold sm:min-w-[260px] sm:px-3"
                     >
                       {kk ? "Оқытушының Т.А.Ә." : "Ф.И.О. преподавателя"}
                     </th>
@@ -1211,14 +1213,14 @@ export default function DutySchedulePage() {
                       <th
                         key={day.key}
                         colSpan={2}
-                        className="border-r border-b border-[#D8D1E6] px-2 py-2 text-center font-bold"
+                        className="border-r border-b border-[#D8D1E6] px-2 py-2.5 text-center font-bold"
                       >
                         {kk ? day.kk : day.ru}
                       </th>
                     ))}
                     <th
                       rowSpan={2}
-                      className="border-b border-[#D8D1E6] bg-[#F4F0FA] px-2 py-2 text-center font-bold print:hidden"
+                      className="border-b border-[#D8D1E6] bg-[#F4F0FA] px-2 py-2.5 text-center font-bold print:hidden"
                     >
                       {kk ? "Әрекет" : "Действ."}
                     </th>
@@ -1228,7 +1230,7 @@ export default function DutySchedulePage() {
                       SHIFTS.map((shift) => (
                         <th
                           key={`${day.key}_${shift.code}`}
-                          className="min-w-[82px] border-r border-b border-[#D8D1E6] px-1.5 py-1.5 text-center font-medium"
+                          className="min-w-[86px] border-r border-b border-[#D8D1E6] px-2 py-2 text-center font-medium sm:min-w-[94px]"
                         >
                           {kk ? shift.kk : shift.ru}
                         </th>
@@ -1242,14 +1244,14 @@ export default function DutySchedulePage() {
                       key={row.teacher_no}
                       className="transition hover:bg-[#FAF8FD]"
                     >
-                      <td className="sticky left-0 z-10 border-r border-b border-[#E5E0EE] bg-white px-2.5 py-2 text-center font-semibold text-gray-600">
+                      <td className="sticky left-0 z-10 w-10 border-r border-b border-[#E5E0EE] bg-white px-2 py-2.5 text-center font-semibold text-gray-600">
                         {row.teacher_no}
                       </td>
-                      <td className="sticky left-9 z-10 border-r border-b border-[#E5E0EE] bg-white px-3 py-2 font-medium whitespace-nowrap text-[#252033]">
-                        <div className="flex items-center justify-between gap-2">
-                          <span>{row.teacher_name}</span>
+                      <td className="sticky left-10 z-10 min-w-[180px] border-r border-b border-[#E5E0EE] bg-white px-2.5 py-2.5 font-medium leading-snug text-[#252033] sm:min-w-[260px] sm:px-3">
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="break-words">{row.teacher_name}</span>
                           {row.selected_slots.length > 0 && (
-                            <span className="rounded-full bg-[#F4F0FA] px-1.5 py-0.5 text-[10px] font-semibold text-[#593585]">
+                            <span className="mt-0.5 shrink-0 rounded-full bg-[#F4F0FA] px-2 py-0.5 text-[10px] font-semibold text-[#593585]">
                               {row.selected_slots.length}
                             </span>
                           )}
@@ -1265,7 +1267,7 @@ export default function DutySchedulePage() {
                               onClick={() =>
                                 toggleTeacherSlot(row.teacher_no, slotKey)
                               }
-                              className={`cursor-pointer border-r border-b border-[#E5E0EE] px-2 py-2 text-center select-none transition ${
+                              className={`cursor-pointer border-r border-b border-[#E5E0EE] px-2 py-3 text-center select-none transition ${
                                 marked
                                   ? "bg-[#EDE5F8] text-sm font-bold text-[#593585]"
                                   : "hover:bg-[#F5F2FA]"
@@ -1276,16 +1278,16 @@ export default function DutySchedulePage() {
                           );
                         })
                       )}
-                      <td className="border-b border-[#E5E0EE] px-2 py-2 text-center print:hidden">
+                      <td className="border-b border-[#E5E0EE] px-2 py-2.5 text-center print:hidden">
                         <button
                           type="button"
                           onClick={() =>
                             handleDeleteTeacher(row.teacher_no, row.teacher_name)
                           }
                           title={kk ? "Оқытушыны өшіру" : "Удалить преподавателя"}
-                          className="rounded-lg p-1 text-gray-400 transition hover:bg-red-50 hover:text-red-600"
+                          className="rounded-lg p-1.5 text-gray-400 transition hover:bg-red-50 hover:text-red-600"
                         >
-                          <Trash2 size={13} />
+                          <Trash2 size={14} />
                         </button>
                       </td>
                     </tr>
@@ -1297,10 +1299,10 @@ export default function DutySchedulePage() {
 
           <div className="mt-4 flex flex-col justify-between gap-4 rounded-2xl border border-[#EFEBF5] bg-[#FAF9FC] p-4 text-xs leading-relaxed text-gray-700 lg:flex-row lg:items-end">
             <div>
-              <div className="mb-1 font-bold text-[#252033]">
+              <div className="mb-1.5 font-bold text-[#252033]">
                 {kk ? "Ескертпе:" : "Примечание:"}
               </div>
-              <ul className="list-disc space-y-1 pl-5">
+              <ul className="list-disc space-y-1.5 pl-5">
                 <li>
                   {kk
                     ? "Ауысым уақыты: 1 ауысым — 08:00–13:00, 2 ауысым — 13:00–18:00."
@@ -1319,7 +1321,7 @@ export default function DutySchedulePage() {
               </ul>
             </div>
 
-            <div className="text-right font-medium text-[#252033]">
+            <div className="text-left font-medium text-[#252033] lg:text-right">
               <div>
                 {kk
                   ? "Кафедра меңгерушісі Демченко А.С."
@@ -1332,15 +1334,15 @@ export default function DutySchedulePage() {
           </div>
         </div>
 
-        <div className="rounded-3xl border border-[#EEEAF3] bg-white p-5 shadow-sm">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="rounded-3xl border border-[#EEEAF3] bg-white p-4 shadow-sm sm:p-5">
+          <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <h3 className="text-sm font-bold text-[#252033] sm:text-base">
+              <h3 className="text-sm font-bold leading-snug text-[#252033] sm:text-base">
                 {kk
                   ? "Докторанттардың кезекшілік кестесі (2026–2027)"
                   : "График дежурства докторантов (2026–2027)"}
               </h3>
-              <p className="text-xs text-gray-500">
+              <p className="mt-0.5 text-xs leading-relaxed text-gray-500">
                 {kk
                   ? "Күн мен уақыт аралығы бойынша докторанттар тізімін өңдеу"
                   : "Редактирование списка докторантов по дням и временным интервалам"}
@@ -1349,12 +1351,12 @@ export default function DutySchedulePage() {
 
             <form
               onSubmit={handleAddDoctoralEntry}
-              className="flex flex-wrap items-center gap-2 print:hidden"
+              className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center print:hidden"
             >
               <select
                 value={docDayKey}
                 onChange={(e) => setDocDayKey(e.target.value)}
-                className="rounded-xl border border-[#E3DEEC] bg-white px-2.5 py-2 text-xs outline-none focus:border-[#593585]"
+                className="w-full rounded-xl border border-[#E3DEEC] bg-white px-2.5 py-2.5 text-xs outline-none focus:border-[#593585] sm:w-auto sm:py-2"
               >
                 {DAYS.map((d) => (
                   <option key={d.key} value={d.key}>
@@ -1370,7 +1372,7 @@ export default function DutySchedulePage() {
                     e.target.value as "slot_8_12" | "slot_12_15" | "slot_15_18"
                   )
                 }
-                className="rounded-xl border border-[#E3DEEC] bg-white px-2.5 py-2 text-xs outline-none focus:border-[#593585]"
+                className="w-full rounded-xl border border-[#E3DEEC] bg-white px-2.5 py-2.5 text-xs outline-none focus:border-[#593585] sm:w-auto sm:py-2"
               >
                 <option value="slot_8_12">8:00–12:00</option>
                 <option value="slot_12_15">12:00–15:00</option>
@@ -1384,35 +1386,35 @@ export default function DutySchedulePage() {
                 placeholder={
                   kk ? "Докторанттың аты-жөні" : "Ф.И.О. докторанта"
                 }
-                className="w-48 rounded-xl border border-[#E3DEEC] px-3 py-2 text-xs outline-none focus:border-[#593585]"
+                className="w-full rounded-xl border border-[#E3DEEC] px-3 py-2.5 text-xs outline-none focus:border-[#593585] sm:w-48 sm:py-2"
               />
 
               <button
                 type="submit"
-                className="rounded-xl bg-[#593585] px-3 py-2 text-xs font-semibold text-white hover:bg-[#47296B]"
+                className="w-full rounded-xl bg-[#593585] px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-[#47296B] sm:w-auto sm:py-2"
               >
                 {kk ? "Қосу" : "Добавить"}
               </button>
             </form>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-[#D8D1E6]">
+          <div className="w-full max-w-full overflow-x-auto rounded-2xl border border-[#D8D1E6]">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
                 <tr className="bg-[#F4F0FA] text-[#252033]">
-                  <th className="border-r border-b border-[#D8D1E6] px-3 py-2 font-bold">
+                  <th className="border-r border-b border-[#D8D1E6] px-2.5 py-2.5 font-bold sm:px-3">
                     {kk ? "Күн" : "День"}
                   </th>
-                  <th className="border-r border-b border-[#D8D1E6] px-3 py-2 font-bold">
+                  <th className="min-w-[140px] border-r border-b border-[#D8D1E6] px-2.5 py-2.5 font-bold sm:min-w-[155px] sm:px-3">
                     8:00–12:00
                   </th>
-                  <th className="border-r border-b border-[#D8D1E6] px-3 py-2 font-bold">
+                  <th className="min-w-[140px] border-r border-b border-[#D8D1E6] px-2.5 py-2.5 font-bold sm:min-w-[155px] sm:px-3">
                     12:00–15:00
                   </th>
-                  <th className="border-r border-b border-[#D8D1E6] px-3 py-2 font-bold">
+                  <th className="min-w-[140px] border-r border-b border-[#D8D1E6] px-2.5 py-2.5 font-bold sm:min-w-[155px] sm:px-3">
                     15:00–18:00
                   </th>
-                  <th className="border-b border-[#D8D1E6] px-2 py-2 text-center font-bold print:hidden">
+                  <th className="border-b border-[#D8D1E6] px-2 py-2.5 text-center font-bold print:hidden">
                     {kk ? "Тазалау" : "Очистить"}
                   </th>
                 </tr>
@@ -1420,7 +1422,7 @@ export default function DutySchedulePage() {
               <tbody>
                 {doctoralRows.map((row) => (
                   <tr key={row.day_key} className="align-top">
-                    <td className="border-r border-b border-[#E5E0EE] bg-[#FAF8FD] px-3 py-2 font-bold whitespace-nowrap text-[#252033]">
+                    <td className="border-r border-b border-[#E5E0EE] bg-[#FAF8FD] px-2.5 py-2.5 font-bold whitespace-nowrap text-[#252033] sm:px-3">
                       {kk ? row.day_kk : row.day_ru}
                     </td>
                     {(
@@ -1440,11 +1442,11 @@ export default function DutySchedulePage() {
                               e.target.value
                             )
                           }
-                          className="w-full resize-y rounded-xl border border-transparent bg-transparent p-1.5 text-xs text-[#252033] outline-none focus:border-[#D8D1E6] focus:bg-[#FAF9FC]"
+                          className="w-full resize-y rounded-xl border border-transparent bg-transparent p-1.5 text-xs leading-relaxed text-[#252033] outline-none focus:border-[#D8D1E6] focus:bg-[#FAF9FC]"
                         />
                       </td>
                     ))}
-                    <td className="border-b border-[#E5E0EE] px-2 py-2 text-center print:hidden">
+                    <td className="border-b border-[#E5E0EE] px-2 py-2.5 text-center print:hidden">
                       <button
                         type="button"
                         onClick={() => handleClearDoctoralDay(row.day_key)}
